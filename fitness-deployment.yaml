@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: fitness-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: fitness
+
+  template:
+
+    metadata:
+      labels:
+        app: fitness
+
+    spec:
+      containers:
+
+        - name: fitness-container
+          image: yash2172/fitness-tracker:v1.0.0
+
+          ports:
+            - containerPort: 5000
+          envFrom:
+            - configMapRef:
+                name: fitness-configmap
+            - secretRef:
+                name: fitness-secret      

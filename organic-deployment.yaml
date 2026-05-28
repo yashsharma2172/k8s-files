@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: organic-deployment
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: organic
+
+  template:
+
+    metadata:
+      labels:
+        app: organic
+
+    spec:
+      containers:
+
+        - name: organic-container
+          image: yash2172/organic-ghee:v1.0.0
+
+          ports:
+            - containerPort: 5656
+

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+
+metadata:
+  name: fitness-configmap
+
+data:
+  APP_NAME: "FitTrack Pro"
+  APP_ENV: "production"
+  APP_PORT: "3000"
+  API_BASE_URL: "https://api.fittrackpro.com"
+  LOG_LEVEL: "info"
+  FEATURE_ANALYTICS: "true"
